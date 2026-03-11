@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carbon Route — Greenest Path</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="map"></div>
+
+  <div class="sidebar">
+    <div class="sidebar-inner">
+
+      <div class="header">
+        <div class="logo-mark">🌱</div>
+        <div class="logo-wordmark">
+          <div class="brand-name">Carbon<span class="brand-dot"></span>Route</div>
+          <div class="brand-sub">Greenest Path Finder</div>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">🌙</button>
+      </div>
+
+      <div class="tracker-container">
+        <div id="lifetime-saved" class="lifetime-badge saved">🌍 Saved: 0.0 kg</div>
+        <div id="lifetime-emitted" class="lifetime-badge emitted">💨 Emitted: 0.0 kg</div>
+      </div>
+
+      <div class="pills-container">
+        <div id="weather-widget" class="smart-pill" style="display:none;">
+          <span id="weather-icon">☀️</span><span id="weather-text">--°C</span>
+        </div>
+        <div id="aqi-widget" class="smart-pill" style="display:none;">
+          <span id="aqi-icon">🌬️</span><span id="aqi-text">AQI: --</span>
+        </div>
+      </div>
+
+      <p class="section-label">Plan your journey</p>
+
+      <div class="pin-hint">
+        <span class="pin-hint-label">📌 Or drop pins on map</span>
+        <div class="pin-btns">
+          <button id="pin-start-btn" class="pin-btn" onclick="activatePinMode('start')">📍 Set Start</button>
+          <button id="pin-dest-btn" class="pin-btn" onclick="activatePinMode('dest')">🎯 Set Dest</button>
+        </div>
+      </div>
+
+      <div class="input-container">
+        <div class="input-wrapper">
+          <span class="input-step origin">A</span>
+          <input type="text" id="start" placeholder="Starting point" autocomplete="off">
+          <button class="locate-btn" onclick="useCurrentLocation()" title="Use Current Location">🎯</button>
+          <div id="start-suggestions" class="suggestions-list"></div>
+        </div>
+        <div class="input-wrapper">
+          <span class="input-step destination">B</span>
+          <input type="text" id="dest" placeholder="Destination" autocomplete="off">
+          <div id="dest-suggestions" class="suggestions-list"></div>
+        </div>
+      </div>
+
+      <button class="search-btn" id="search-btn" onclick="startCalculation()">
+        <span id="btn-text">Find Greenest Route</span>
+        <span id="btn-loader" style="display:none;">⏳ Analyzing routes…</span>
+      </button>
+
+      <div id="results" class="results-container">
+
+        <div id="impact-widget" class="impact-widget">
+          <div class="impact-icon">🌳</div>
+          <div class="impact-text">
+            <div class="impact-title">Eco Impact</div>
+            <div class="impact-desc">Potential saving of <b id="co2-saved">0.0</b> kg CO₂</div>
+          </div>
+        </div>
+
+        <div id="cards-wrapper"></div>
+
+        <div class="legend">
+          <div class="legend-title">Map Legend</div>
+          <div class="legend-item"><span class="line-swatch" style="background:#22c55e;"></span>Eco path (walk / cycle)</div>
+          <div class="legend-item"><span class="line-swatch" style="background:#f59e0b;"></span>Standard drive</div>
+          <div class="legend-item"><span class="line-swatch dashed"></span>High emission route</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="achievement-modal" class="modal-overlay">
+    <div class="modal-content">
+      <span class="modal-icon">🏆</span>
+      <h2>Achievement Unlocked!</h2>
+      <p>You've saved over <strong>5 kg of CO₂</strong> using Carbon Route. That's a real difference.</p>
+      <div class="reward-box">🎁 +50 Eco-Coins Awarded</div>
+      <button class="search-btn" onclick="closeModal()">Keep Saving the Planet</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
